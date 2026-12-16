@@ -72,6 +72,18 @@ export default function App() {
             onChange={(citizenships) => set({ citizenships })}
           />
 
+          <label className="field">
+            <span>Country where you live now</span>
+            <select value={p.residence ?? ''} onChange={(e) => set({ residence: e.target.value || undefined })}>
+              <option value="">Skip</option>
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <CountryList
             label="Other countries where you can already work"
             hint="Green card, permanent residence or a work permit. Your citizenships already count."

@@ -8,11 +8,22 @@
     "tier": 1,
     "benefit": "Funding for the final year of dissertation writing.",
     "rules": {
-      "degreeTypes": ["phd"],
-      "stages": ["candidate"],
-      "studyModes": ["full_time", "part_time"],
-      "institutionCountries": ["US"],
-      "topics": ["religion_ethics_values"],
+      "degreeTypes": [
+        "phd"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "studyModes": [
+        "full_time",
+        "part_time"
+      ],
+      "institutionCountries": [
+        "US"
+      ],
+      "topics": [
+        "religion_ethics_values"
+      ],
       "reasons": {
         "degreeType": "PhD or ThD only. The source names professional doctorates (EdD, DMin, PsyD, JD) as not eligible.",
         "stage": "You must be ABD by the deadline, with your proposal approved.",
@@ -42,8 +53,12 @@
     "tier": 1,
     "benefit": "Paid stipend plus travel support to DC.",
     "rules": {
-      "workAuth": ["US"],
-      "topics": ["ai_governance"],
+      "workAuth": [
+        "US"
+      ],
+      "topics": [
+        "ai_governance"
+      ],
       "reasons": {
         "workAuth": "You need the right to work in the US. GovAI says it does not sponsor visas."
       },
@@ -69,7 +84,10 @@
     "tier": 1,
     "benefit": "Weekly stipend, relocation stipend for fellows who move to DC, and travel to a convening week.",
     "rules": {
-      "topics": ["ai_governance", "law"],
+      "topics": [
+        "ai_governance",
+        "law"
+      ],
       "notes": [
         "You need formal US legal study or comparable professional experience with US AI law and policy.",
         "Full-time for 10 weeks, generally based in Washington, DC. Remote only case by case.",
@@ -93,7 +111,9 @@
     "tier": 1,
     "benefit": "Covers travel and living costs in the host country for the grant period.",
     "rules": {
-      "citizenshipOnly": ["US"],
+      "citizenshipOnly": [
+        "US"
+      ],
       "reasons": {
         "citizenship": "US citizens or nationals only. Permanent residents are not eligible."
       },
@@ -121,10 +141,20 @@
     "tier": 2,
     "benefit": "Round-trip travel to West Africa plus a small stipend.",
     "rules": {
-      "citizenshipOnly": ["US"],
-      "institutionCountries": ["US"],
-      "degreeTypes": ["phd", "professional", "masters"],
-      "topics": ["africa"],
+      "citizenshipOnly": [
+        "US"
+      ],
+      "institutionCountries": [
+        "US"
+      ],
+      "degreeTypes": [
+        "phd",
+        "professional",
+        "masters"
+      ],
+      "topics": [
+        "africa"
+      ],
       "reasons": {
         "citizenship": "US citizens only.",
         "topic": "The research must take place in West Africa."
@@ -152,12 +182,71 @@
     "tier": null,
     "benefit": "The source page does not say what the award pays for.",
     "rules": {
-      "citizenshipOnly": ["MU", "SC", "MV", "AG", "BS", "BB", "BZ", "DM", "GD", "GY", "JM", "KN", "LC", "VC", "KY", "TT", "FJ", "KI", "NR", "PG", "WS", "SB", "TO", "TV", "VU"],
+      "citizenshipOnly": [
+        "MU",
+        "SC",
+        "MV",
+        "AG",
+        "BS",
+        "BB",
+        "BZ",
+        "DM",
+        "GD",
+        "GY",
+        "JM",
+        "KN",
+        "LC",
+        "VC",
+        "KY",
+        "TT",
+        "FJ",
+        "KI",
+        "NR",
+        "PG",
+        "WS",
+        "SB",
+        "TO",
+        "TV",
+        "VU"
+      ],
       "citizenshipLabel": "25 Commonwealth small island developing states (refugee status there also counts)",
-      "institutionCountries": ["MU", "SC", "MV", "AG", "BS", "BB", "BZ", "DM", "GD", "GY", "JM", "KN", "LC", "VC", "KY", "TT", "FJ", "KI", "NR", "PG", "WS", "SB", "TO", "TV", "VU"],
+      "institutionCountries": [
+        "MU",
+        "SC",
+        "MV",
+        "AG",
+        "BS",
+        "BB",
+        "BZ",
+        "DM",
+        "GD",
+        "GY",
+        "JM",
+        "KN",
+        "LC",
+        "VC",
+        "KY",
+        "TT",
+        "FJ",
+        "KI",
+        "NR",
+        "PG",
+        "WS",
+        "SB",
+        "TO",
+        "TV",
+        "VU"
+      ],
       "institutionLabel": "an ACU member university in a Commonwealth small island developing state",
-      "degreeTypes": ["phd"],
-      "topics": ["climate", "education", "engineering", "health"],
+      "degreeTypes": [
+        "phd"
+      ],
+      "topics": [
+        "climate",
+        "education",
+        "engineering",
+        "health"
+      ],
       "notes": [
         "Needs a master's degree or equivalent experience.",
         "University staff in these states can apply without being enrolled in a PhD.",
@@ -181,9 +270,13 @@
     "tier": null,
     "benefit": "Not published.",
     "rules": {
-      "topics": ["ai_governance"],
+      "topics": [
+        "ai_governance"
+      ],
       "rulesUnknown": true,
-      "notes": ["Look on RAND's jobs portal and the CAST page for current openings."]
+      "notes": [
+        "Look on RAND's jobs portal and the CAST page for current openings."
+      ]
     },
     "cycle": null,
     "deadline": null,
@@ -192,5 +285,1127 @@
     "lastVerified": null,
     "checkedOn": "2026-12-16",
     "sourceUrl": "https://www.rand.org/global-and-emerging-risks/centers/ai-security-and-technology/get-involved.html"
+  },
+  {
+    "id": "ssrc-apdd-dissertation",
+    "name": "APDD Doctoral Dissertation Research Fellowship",
+    "sponsor": "Social Science Research Council (SSRC)",
+    "summary": "Up to a year of dissertation research support for African PhD students at universities in six African countries, on peacebuilding, governance or development.",
+    "url": "https://www.ssrc.org/programs/african-peacebuilding-and-developmental-dynamics-apdd/awards-and-fellowships/doctoral-dissertation-research-fellowship/",
+    "tier": 2,
+    "benefit": "Dissertation research costs for up to 12 months.",
+    "rules": {
+      "citizenshipOnly": [
+        "DZ",
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "EG",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "LY",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MA",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "TN",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "citizenshipLabel": "an African country",
+      "institutionCountries": [
+        "GH",
+        "KE",
+        "NG",
+        "ZA",
+        "TZ",
+        "UG"
+      ],
+      "degreeTypes": [
+        "phd"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "topics": [
+        "governance",
+        "development"
+      ],
+      "reasons": {
+        "stage": "Your dissertation proposal must already be approved.",
+        "topic": "The research must relate to peacebuilding, governance or development."
+      },
+      "notes": [
+        "Two workshops in Africa are mandatory.",
+        "Priority for people who teach at, or plan to stay in, African higher education."
+      ],
+      "residenceCountries": [
+        "DZ",
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "EG",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "LY",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MA",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "TN",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "residenceLabel": "an African country"
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "Up to $12,000",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.ssrc.org/programs/next-generation-social-sciences-in-africa/next-generation-social-sciences-in-africa-doctoral-dissertation-research-fellowship/"
+  },
+  {
+    "id": "wenner-gren-fieldwork",
+    "name": "Wenner-Gren Dissertation Fieldwork Grant",
+    "sponsor": "Wenner-Gren Foundation",
+    "summary": "Fieldwork money for anthropology and archaeology doctoral students of any nationality, at any university.",
+    "url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+    "tier": 2,
+    "benefit": "Dissertation fieldwork costs.",
+    "rules": {
+      "degreeTypes": [
+        "phd"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "topics": [
+        "anthropology"
+      ],
+      "reasons": {
+        "stage": "You must finish everything except the dissertation before the grant starts.",
+        "topic": "For anthropology or archaeology dissertations only."
+      },
+      "notes": [
+        "Two rounds a year, so there is usually a deadline coming up.",
+        "Only one Wenner-Gren application under review at a time.",
+        "Projects in sanctioned countries need extra paperwork before funds are paid."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "Up to $25,000",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://wennergren.org/program/dissertation-fieldwork-grant/"
+  },
+  {
+    "id": "aauw-international",
+    "name": "AAUW International Fellowships",
+    "sponsor": "American Association of University Women (AAUW)",
+    "summary": "One-year awards for women who are not US citizens or residents, studying full-time in the US in a STEM master's or doctorate.",
+    "url": "https://www.aauw.org/resources/programs/international-fellowships/",
+    "tier": 1,
+    "benefit": "One-year fellowship for full-time study.",
+    "rules": {
+      "citizenshipExcluded": [
+        "US"
+      ],
+      "institutionCountries": [
+        "US"
+      ],
+      "studyModes": [
+        "full_time"
+      ],
+      "degreeTypes": [
+        "masters",
+        "phd",
+        "professional"
+      ],
+      "topics": [
+        "stem",
+        "engineering",
+        "computer_science"
+      ],
+      "reasons": {
+        "citizenship": "Not open to US citizens, permanent residents, or anyone applying for a green card.",
+        "studyMode": "Part-time programs are not eligible.",
+        "topic": "Your program must be in a STEM field."
+      },
+      "notes": [
+        "Women only.",
+        "Must be your first master's or first doctorate.",
+        "Needs a 3.5 GPA (on a 4.0 scale) in your highest degree.",
+        "Also not open if you hold a US green card or have applied for one.",
+        "The 2027-28 round closed in September 2026."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "$20,000 (master's) or $25,000 (doctorate)",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.aauw.org/resources/programs/international-fellowships/"
+  },
+  {
+    "id": "commonwealth-phd-ldc",
+    "name": "Commonwealth PhD Scholarships (least developed and fragile states)",
+    "sponsor": "Commonwealth Scholarship Commission in the UK",
+    "summary": "Fully funded three-year PhDs at UK universities for citizens of 17 Commonwealth countries who couldn't otherwise afford UK study.",
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/",
+    "tier": 1,
+    "benefit": "Tuition, return airfare, monthly stipend, fieldwork travel and family allowances.",
+    "rules": {
+      "citizenshipOnly": [
+        "BD",
+        "GM",
+        "KI",
+        "LS",
+        "MW",
+        "MZ",
+        "NG",
+        "PK",
+        "RW",
+        "SL",
+        "SB",
+        "LK",
+        "TZ",
+        "TG",
+        "TV",
+        "UG",
+        "ZM"
+      ],
+      "citizenshipLabel": "17 Commonwealth countries (Bangladesh, Nigeria, Pakistan, Tanzania, Uganda and others)",
+      "needBased": true,
+      "studyModes": [
+        "full_time"
+      ],
+      "reasons": {
+        "need": "Only for people who could not afford UK study without it.",
+        "studyMode": "Full-time study in the UK only."
+      },
+      "notes": [
+        "You must not already be registered for a PhD.",
+        "You apply through a national nominating agency, not directly.",
+        "Needs a 2:1 first degree, or a lower second plus a master's."
+      ],
+      "residenceCountries": [
+        "BD",
+        "GM",
+        "KI",
+        "LS",
+        "MW",
+        "MZ",
+        "NG",
+        "PK",
+        "RW",
+        "SL",
+        "SB",
+        "LK",
+        "TZ",
+        "TG",
+        "TV",
+        "UG",
+        "ZM"
+      ],
+      "residenceLabel": "one of the eligible countries"
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "Stipend of GBP 1,712 per month (GBP 2,000 in London)",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/"
+  },
+  {
+    "id": "gates-cambridge",
+    "name": "Gates Cambridge Scholarship",
+    "sponsor": "Gates Cambridge Trust",
+    "summary": "Scholarships for people from outside the UK to do a PhD, MLitt or one-year postgraduate course at the University of Cambridge.",
+    "url": "https://www.gatescambridge.org/",
+    "tier": 1,
+    "benefit": "Scholarship for graduate study at Cambridge. Benefits are listed on the program's scholarship page.",
+    "rules": {
+      "citizenshipExcluded": [
+        "GB"
+      ],
+      "reasons": {
+        "citizenship": "Not open to UK citizens."
+      },
+      "notes": [
+        "It funds a new Cambridge course only, not one you have already started.",
+        "Part-time is allowed for the PhD only, as a pilot.",
+        "MBA, PGCE, MFin and other professional degrees are not eligible."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://gatescambridge.org/apply/eligibility"
+  },
+  {
+    "id": "hfg-emerging-scholar",
+    "name": "Harry Frank Guggenheim Emerging Scholar Award",
+    "sponsor": "Harry Frank Guggenheim Foundation",
+    "summary": "A year of support to finish a dissertation on violence or aggression. Any citizenship, any university.",
+    "url": "https://www.hfg.org/emerging-scholars/",
+    "tier": 1,
+    "benefit": "One year of support to finish the dissertation. It does not pay for research costs.",
+    "rules": {
+      "degreeTypes": [
+        "phd"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "topics": [
+        "conflict"
+      ],
+      "reasons": {
+        "stage": "For PhD candidates in their final year, with fieldwork usually done.",
+        "topic": "The dissertation must be about violence or aggression (war, crime, terrorism, extremism and similar)."
+      },
+      "notes": [
+        "A letter of interest comes first; the full application is by invitation."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "$25,000",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.hfg.org/emerging-scholars/"
+  },
+  {
+    "id": "daad-doctoral-germany",
+    "name": "DAAD Research Grants: Doctoral Programmes in Germany",
+    "sponsor": "German Academic Exchange Service (DAAD)",
+    "summary": "Funding for international students doing a full doctorate at a university or research institute in Germany.",
+    "url": "https://www.daad.de/en/studying-in-germany/scholarships/",
+    "tier": 1,
+    "benefit": "Monthly stipend plus insurance, travel, research and language allowances, for up to 4 years.",
+    "rules": {
+      "citizenshipExcluded": [
+        "DE"
+      ],
+      "degreeTypes": [
+        "phd"
+      ],
+      "reasons": {
+        "citizenship": "For international students, not German citizens."
+      },
+      "notes": [
+        "You must do your doctorate in Germany.",
+        "Your doctorate must have started no more than 3 years ago, or not yet started.",
+        "Deadlines differ by country. Check the DAAD database for yours."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "861 to 1,200 euros per month",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.research-in-germany.org/research-funding/funding-programmes/daad-research-grants-doctoral-programmes-in-germany.html"
+  },
+  {
+    "id": "peo-ips",
+    "name": "P.E.O. International Peace Scholarship",
+    "sponsor": "P.E.O. Sisterhood",
+    "summary": "Need-sensitive awards for international women graduate students at universities in the US or Canada.",
+    "url": "https://www.peointernational.org/",
+    "tier": 1,
+    "benefit": "Scholarship toward graduate study costs.",
+    "rules": {
+      "institutionCountries": [
+        "US",
+        "CA"
+      ],
+      "degreeTypes": [
+        "phd",
+        "professional",
+        "masters"
+      ],
+      "reasons": {
+        "institutionCountry": "You must be enrolled at a university in the US or Canada.",
+        "citizenship": "For international students. US and Canadian citizens are not eligible."
+      },
+      "notes": [
+        "Women only.",
+        "You need at least a full year of coursework left and must be in residence all year."
+      ],
+      "citizenshipExcluded": [
+        "US",
+        "CA"
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "Up to $12,500",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.buffalo.edu/grad/fellowships/peo-ips.html"
+  },
+  {
+    "id": "techcongress-cif",
+    "name": "TechCongress Congressional Innovation Fellowship",
+    "sponsor": "TechCongress",
+    "summary": "Places technologists in congressional offices in Washington, DC for about ten months. Recent technical master's and PhD graduates qualify.",
+    "url": "https://techcongress.io/congressional-innovation-fellowship",
+    "tier": 1,
+    "benefit": "Paid stipend, health insurance supplement and one-time allowances.",
+    "rules": {
+      "citizenshipOnly": [
+        "US"
+      ],
+      "reasons": {
+        "citizenship": "US citizens only. DACA recipients and people eligible for DACA can also apply."
+      },
+      "notes": [
+        "Two to six years of full-time experience, or a recent technical master's or PhD (ABD counts).",
+        "Full-time in Washington, DC.",
+        "The January 2027 cohort is closed. Applications for January 2028 open in summer 2027."
+      ]
+    },
+    "cycle": "2028",
+    "deadline": null,
+    "amount": "About $78,000 a year",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://techcongress.io/congressional-innovation-fellowship"
+  },
+  {
+    "id": "horizon-fellowship",
+    "name": "Horizon Fellowship",
+    "sponsor": "Horizon Institute for Public Service",
+    "summary": "Places people with AI, biotech or other emerging-tech expertise in federal agencies, Congress and think tanks for up to two years.",
+    "url": "https://horizonpublicservice.org/",
+    "tier": 1,
+    "benefit": "Salary at one of three levels, plus benefits, development and relocation stipends.",
+    "rules": {
+      "topics": [
+        "ai_governance",
+        "computer_science",
+        "stem"
+      ],
+      "reasons": {
+        "topic": "Competitive applicants usually have expertise in AI, biotech or another emerging technology."
+      },
+      "notes": [
+        "Placements are in Washington, DC.",
+        "Three levels by experience: junior (students welcome), fellow (3+ years or a PhD), senior (12+ years).",
+        "The page we read does not state citizenship or work-permit rules. Check before applying."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "$78,000 to $190,000+ base",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://horizonpublicservice.org/applications-open-for-2027-horizon-fellowship-cohort/"
+  },
+  {
+    "id": "facct-scholarship",
+    "name": "ACM FAccT Scholarships",
+    "sponsor": "ACM Conference on Fairness, Accountability, and Transparency",
+    "summary": "Registration waivers and travel grants for people who can't otherwise afford to attend FAccT, a leading AI accountability conference.",
+    "url": "https://facctconference.org/",
+    "tier": 3,
+    "benefit": "Registration fee waiver, travel reimbursement, or both. Visa fees are not covered.",
+    "rules": {
+      "needBased": true,
+      "reasons": {
+        "need": "Only for people who can't cover registration or travel from other sources."
+      },
+      "notes": [
+        "Priority goes to presenters, organizers and volunteers.",
+        "Students need a short advisor letter.",
+        "Travel is reimbursed after the conference, so you pay up front.",
+        "Rules read from the 2026 round."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://facctconference.org/2026/scholarships.html"
+  },
+  {
+    "id": "ibrahim-leadership",
+    "name": "Ibrahim Leadership Fellowship",
+    "sponsor": "Mo Ibrahim Foundation",
+    "summary": "A 12-month paid placement for mid-career African professionals at the African Development Bank, UN Economic Commission for Africa or International Trade Centre.",
+    "url": "https://mo.ibrahim.foundation/fellowships",
+    "tier": 1,
+    "benefit": "Stipend for a 12-month placement.",
+    "rules": {
+      "citizenshipOnly": [
+        "DZ",
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "EG",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "LY",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MA",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "TN",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "citizenshipLabel": "an African country",
+      "maxAge": 44,
+      "reasons": {
+        "age": "Under 40, or under 45 for women with children."
+      },
+      "notes": [
+        "Under 40 unless you are a woman with children (then under 45).",
+        "Needs a master's degree and at least 7 years of relevant experience.",
+        "Each host may add its own requirements."
+      ]
+    },
+    "cycle": "2028",
+    "deadline": null,
+    "amount": "$100,000",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://opportunitydesk.org/2026/09/24/mo-ibrahim-foundation-leadership-fellowship-program-2027/"
+  },
+  {
+    "id": "mandela-washington",
+    "name": "Mandela Washington Fellowship for Young African Leaders",
+    "sponsor": "U.S. Department of State",
+    "summary": "A US-based leadership program for young professionals from sub-Saharan Africa. No university degree required.",
+    "url": "https://www.mandelawashingtonfellowship.org/",
+    "tier": null,
+    "benefit": "The FAQ we read does not list what the program pays for.",
+    "rules": {
+      "citizenshipOnly": [
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "citizenshipLabel": "an eligible sub-Saharan African country",
+      "citizenshipExcluded": [
+        "US"
+      ],
+      "minAge": 21,
+      "maxAge": 35,
+      "reasons": {
+        "age": "Ages 25 to 35. Ages 21 to 24 only in exceptional cases.",
+        "citizenship": "Not open to US citizens, permanent residents or anyone living in the US.",
+        "residence": "You must live in an eligible sub-Saharan African country. Anyone living outside the region, including students abroad, is not eligible."
+      },
+      "notes": [
+        "Not open to US government employees or their families.",
+        "Fluent English required."
+      ],
+      "residenceCountries": [
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "residenceLabel": "an eligible sub-Saharan African country"
+    },
+    "cycle": "2028",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.mandelawashingtonfellowship.org/?p=4577"
+  },
+  {
+    "id": "aaas-stpf",
+    "name": "AAAS Science & Technology Policy Fellowships",
+    "sponsor": "American Association for the Advancement of Science (AAAS)",
+    "summary": "A year working on policy inside a federal agency or Congress, for people with a doctorate, or an engineering master's plus experience.",
+    "url": "https://www.aaas.org/programs/science-technology-policy-fellowships",
+    "tier": 1,
+    "benefit": "Paid one-year placement, renewable for a second year.",
+    "rules": {
+      "citizenshipOnly": [
+        "US"
+      ],
+      "stages": [
+        "not_enrolled"
+      ],
+      "reasons": {
+        "citizenship": "US citizens only.",
+        "stage": "You need a completed doctorate (or an engineering master's plus 3 years of experience) when you apply."
+      },
+      "notes": [
+        "Engineering master's holders with 3+ years of post-degree experience also qualify.",
+        "The term runs September to August."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://careers.state.gov/work/fellowships/aaas/"
+  },
+  {
+    "id": "boren-fellowship",
+    "name": "Boren Fellowship",
+    "sponsor": "Institute of International Education, for the National Security Education Program",
+    "summary": "Funds US graduate students to study critical languages and regions overseas, in exchange for federal service afterward.",
+    "url": "https://www.borenawards.org/",
+    "tier": 2,
+    "benefit": "Overseas language and area study.",
+    "rules": {
+      "citizenshipOnly": [
+        "US"
+      ],
+      "institutionCountries": [
+        "US"
+      ],
+      "reasons": {
+        "citizenship": "US citizens only.",
+        "institutionCountry": "You must be enrolled in, or applying to, a US graduate program."
+      },
+      "notes": [
+        "You must work at least one year for the federal government within two years of graduating.",
+        "Study is in Africa, Asia, Eastern Europe, Eurasia, Latin America or the Middle East."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "Up to $25,000",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://grad.georgetown.edu/research/external-fellows-and-funding/prog-req-inst-endorse/boren/"
+  },
+  {
+    "id": "knight-hennessy",
+    "name": "Knight-Hennessy Scholars",
+    "sponsor": "Stanford University",
+    "summary": "Funding for a new full-time graduate degree at Stanford, including the PhD and professional degrees. Open to any nationality.",
+    "url": "https://knight-hennessy.stanford.edu/",
+    "tier": 1,
+    "benefit": "Funding for a Stanford graduate degree. Details are on the program's funding page.",
+    "rules": {
+      "studyModes": [
+        "full_time"
+      ],
+      "reasons": {
+        "studyMode": "For full-time Stanford graduate programs only."
+      },
+      "notes": [
+        "For the 2027 cohort, your bachelor's must be from January 2020 or later (2018 with military service).",
+        "You must apply to a new Stanford program at the same time.",
+        "Applicants in Iran can't currently be processed."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility"
+  },
+  {
+    "id": "google-phd-fellowship",
+    "name": "Google PhD Fellowship",
+    "sponsor": "Google",
+    "summary": "Support for computing PhD students in eleven world regions, including Africa. Your university nominates you.",
+    "url": "https://research.google/programs-and-events/phd-fellowship/",
+    "tier": 1,
+    "benefit": "Funding that varies by region, from a yearly bursary to full tuition and living costs.",
+    "rules": {
+      "degreeTypes": [
+        "phd"
+      ],
+      "studyModes": [
+        "full_time"
+      ],
+      "topics": [
+        "computer_science"
+      ],
+      "reasons": {
+        "studyMode": "You must be a full-time PhD student for the whole fellowship.",
+        "topic": "For computer science or adjacent research areas."
+      },
+      "notes": [
+        "You can't apply directly. Your university nominates you.",
+        "Stage rules vary by region. In Africa, incoming and early-stage students can be nominated.",
+        "Not open if you already hold a comparable industry award."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "Africa: up to US$15,000 for up to 3 years",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://research.google/programs-and-events/phd-fellowship/"
+  },
+  {
+    "id": "fulbright-foreign-student",
+    "name": "Fulbright Foreign Student Program",
+    "sponsor": "U.S. Department of State",
+    "summary": "Grants for non-US citizens to do graduate study or research in the US. You apply in your home country.",
+    "url": "https://foreign.fulbrightonline.org/",
+    "tier": 1,
+    "benefit": "Graduate study or research grants in the US. Terms vary by country.",
+    "rules": {
+      "citizenshipExcluded": [
+        "US"
+      ],
+      "reasons": {
+        "citizenship": "Not open to US citizens or permanent residents, including dual US citizens."
+      },
+      "notes": [
+        "Apply through the Fulbright Commission or US Embassy in your country.",
+        "Who qualifies and what it pays differ by country. Read your country's page.",
+        "Also not open if you hold a US green card."
+      ]
+    },
+    "cycle": "2028-29",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://exchanges.state.gov/non-us/program/fulbright-foreign-student-program/applying"
+  },
+  {
+    "id": "cooperative-ai-phd",
+    "name": "Cooperative AI PhD Fellowship",
+    "sponsor": "Cooperative AI Foundation",
+    "summary": "Support for PhD students anywhere working on cooperation problems among AI systems. Any department, any country.",
+    "url": "https://www.cooperativeai.com/",
+    "tier": 1,
+    "benefit": "Conference, compute and travel budgets for all fellows; a living-expense scholarship for some. No tuition.",
+    "rules": {
+      "degreeTypes": [
+        "phd"
+      ],
+      "topics": [
+        "ai_governance",
+        "computer_science"
+      ],
+      "reasons": {
+        "topic": "Your research must focus on cooperation and multi-agent problems involving AI."
+      },
+      "notes": [
+        "You can apply before you start the PhD, but awards depend on enrolling.",
+        "Support lasts up to 3 years if you keep working on cooperative AI."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "Up to $40,000 a year for living expenses",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.cooperativeai.com/phd-fellowship/2026"
+  },
+  {
+    "id": "pivotal-fellowship",
+    "name": "Pivotal Research Fellowship",
+    "sponsor": "Pivotal Research",
+    "summary": "A 15-week, full-time, mentored research fellowship in London with tracks in AI governance and technical AI safety.",
+    "url": "https://www.pivotal-research.org/fellowships/ai-safety-fellowship",
+    "tier": 1,
+    "benefit": "Stipend plus housing, compute and travel budgets.",
+    "rules": {
+      "topics": [
+        "ai_governance",
+        "computer_science"
+      ],
+      "notes": [
+        "Full-time and in person in London.",
+        "Past fellows range from undergraduates to PhDs and professionals without degrees.",
+        "Visa and work-permit rules are not stated. Ask before applying."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "GBP 15,000 to 18,000 plus GBP 1,800 a month for housing",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://forum.effectivealtruism.org/posts/XWom297KDJXkirfiC/pivotal-research-fellowship-q1-2027-applications-open"
+  },
+  {
+    "id": "asa-presidential-fellows",
+    "name": "ASA Presidential Fellows Program",
+    "sponsor": "African Studies Association",
+    "summary": "Brings scholars based at African institutions to the ASA Annual Meeting in the US, with a visit to the nominating university.",
+    "url": "https://africanstudies.org/awards-prizes/asa-presidential-fellows-program/",
+    "tier": 3,
+    "benefit": "Visa fees, airfare, conference hotel, registration, ASA membership and per diem.",
+    "rules": {
+      "institutionCountries": [
+        "DZ",
+        "AO",
+        "BJ",
+        "BW",
+        "BF",
+        "BI",
+        "CV",
+        "CM",
+        "CF",
+        "TD",
+        "KM",
+        "CG",
+        "CD",
+        "CI",
+        "DJ",
+        "EG",
+        "GQ",
+        "ER",
+        "SZ",
+        "ET",
+        "GA",
+        "GM",
+        "GH",
+        "GN",
+        "GW",
+        "KE",
+        "LS",
+        "LR",
+        "LY",
+        "MG",
+        "MW",
+        "ML",
+        "MR",
+        "MU",
+        "MA",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "RW",
+        "ST",
+        "SN",
+        "SC",
+        "SL",
+        "SO",
+        "ZA",
+        "SS",
+        "SD",
+        "TZ",
+        "TG",
+        "TN",
+        "UG",
+        "ZM",
+        "ZW"
+      ],
+      "institutionLabel": "a university or organization in Africa",
+      "topics": [
+        "africa"
+      ],
+      "reasons": {
+        "institutionCountry": "You must be based at a university or organization in Africa."
+      },
+      "notes": [
+        "An ASA member at a US university must nominate you.",
+        "Preference goes to emerging scholars."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "$5,000 package",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://africanstudies.org/awards-prizes/asa-presidential-fellows-program/"
+  },
+  {
+    "id": "asa-grad-paper-prize",
+    "name": "ASA Graduate Student Paper Prize",
+    "sponsor": "African Studies Association",
+    "summary": "Best graduate student paper from the previous ASA Annual Meeting. The winner is invited to submit to African Studies Review.",
+    "url": "https://africanstudies.org/",
+    "tier": 4,
+    "benefit": "A small cash prize and a plaque. Mainly recognition.",
+    "rules": {
+      "degreeTypes": [
+        "phd",
+        "professional",
+        "masters"
+      ],
+      "topics": [
+        "africa"
+      ],
+      "reasons": {
+        "degreeType": "Graduate students only."
+      },
+      "notes": [
+        "Your paper must have been on the program of the previous year's ASA Annual Meeting.",
+        "Up to two graduate student co-authors."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "$250",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://africanstudies.org/?p=2018"
+  },
+  {
+    "id": "sfs-cavalcade-travel",
+    "name": "SFS Cavalcade PhD Student Travel Grants",
+    "sponsor": "Society for Financial Studies",
+    "summary": "Travel grants for PhD students presenting a paper at SFS Cavalcade North America, a major finance conference.",
+    "url": "https://sfs.org/cavalcade-phd-student-grants/",
+    "tier": 3,
+    "benefit": "Reimbursement of hotel and economy airfare to present.",
+    "rules": {
+      "degreeTypes": [
+        "phd"
+      ],
+      "topics": [
+        "finance"
+      ],
+      "reasons": {
+        "topic": "For finance research presented at the conference."
+      },
+      "notes": [
+        "Every author on the paper must be a PhD student.",
+        "Reimbursed after the conference, with receipts."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "Up to $1,000 (North America) or $2,000 (overseas)",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://sfs.org/cavalcade-phd-student-grants/"
   }
 ]

@@ -40,11 +40,16 @@ export const MODE_SHORT: Record<StudyMode, string> = {
 
 export const TOPICS: { id: string; label: string }[] = [
   { id: 'ai_governance', label: 'AI governance and policy' },
+  { id: 'computer_science', label: 'Computer science and AI' },
   { id: 'law', label: 'Law' },
+  { id: 'governance', label: 'Governance, politics and peace' },
+  { id: 'conflict', label: 'Violence, conflict and security' },
   { id: 'finance', label: 'Finance and economics' },
   { id: 'development', label: 'International development' },
   { id: 'africa', label: 'Research in or on Africa' },
   { id: 'religion_ethics_values', label: 'Religion, ethics or values' },
+  { id: 'anthropology', label: 'Anthropology or archaeology' },
+  { id: 'stem', label: 'Other science, technology or math' },
   { id: 'climate', label: 'Climate and environment' },
   { id: 'education', label: 'Education' },
   { id: 'engineering', label: 'Engineering' },

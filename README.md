@@ -11,7 +11,7 @@ Live at [research.frederickcoleman.com/fellowships](https://research.frederickco
 
 ## How it works
 
-You answer up to nine questions: age, citizenship (all of them), where you can already work, degree type, stage, how you study, where your university is, financial need, and your topics.
+You answer up to ten questions: age, citizenship (all of them), where you live now, where you can already work, degree type, stage, how you study, where your university is, financial need, and your topics. Every question is optional.
 
 Each opportunity lands in one of three lists:
 
@@ -29,6 +29,18 @@ Within each list, awards rank by what they pay for:
 2. Research travel and fieldwork
 3. Conference and publication support
 4. Recognition only
+
+## What's in it
+
+30 opportunities, chosen for people the big lists tend to miss:
+
+- **Africa-based and African researchers**: SSRC APDD dissertation fellowships, Commonwealth PhD Scholarships, Ibrahim Leadership Fellowships, Mandela Washington Fellowship, ASA Presidential Fellows.
+- **International students in the US, UK, Germany and Canada**: AAUW International, P.E.O. International Peace Scholarship, Fulbright Foreign Student, Gates Cambridge, Knight-Hennessy, DAAD.
+- **AI governance and tech policy**: GovAI, Institute for Law & AI, Horizon, TechCongress, Pivotal, Cooperative AI, FAccT scholarships, RAND CAST.
+- **Dissertation and fieldwork funding**: Newcombe, Harry Frank Guggenheim, Wenner-Gren, WARA, Fulbright U.S. Student, Boren.
+- **Conference support and recognition**: SFS Cavalcade travel grants, ASA Graduate Student Paper Prize.
+
+Several big names are missing on purpose. Programs that are paused or suspended (for example the Global Rhodes Scholarship and the FLI PhD fellowship as of December 2026) stay out until they reopen.
 
 ## Honesty rules
 

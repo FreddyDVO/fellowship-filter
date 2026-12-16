@@ -41,6 +41,15 @@ export function screen(o: Opportunity, p: Profile): Result {
       say('citizenship', 'fail', `Not open to citizens of ${listCountries(blocked)}.`);
   }
 
+  // Where you live now
+  if (r.residenceCountries?.length) {
+    const where = r.residenceLabel ?? listCountries(r.residenceCountries);
+    if (!p.residence) say('residence', 'unknown', `You must live in ${where}. Add where you live to check.`);
+    else if (!r.residenceCountries.includes(p.residence)) say('residence', 'fail', `You must live in ${where} when you apply.`);
+  }
+  if (r.residenceExcluded?.length && p.residence && r.residenceExcluded.includes(p.residence))
+    say('residence', 'fail', `Not open to people living in ${listCountries([p.residence])}.`);
+
   // Right to work without sponsorship
   if (r.workAuth?.length) {
     const where = listCountries(r.workAuth);

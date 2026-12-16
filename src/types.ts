@@ -13,6 +13,7 @@ export type BenefitTier = 1 | 2 | 3 | 4 | null;
 export type RuleKey =
   | 'age'
   | 'citizenship'
+  | 'residence'
   | 'workAuth'
   | 'degreeType'
   | 'stage'
@@ -30,6 +31,11 @@ export interface Rules {
   /** Short name for a long list, e.g. "Commonwealth small island states". */
   citizenshipLabel?: string;
   citizenshipExcluded?: string[];
+  /** Must currently live in one of these countries. */
+  residenceCountries?: string[];
+  residenceLabel?: string;
+  /** Must not currently live in any of these. */
+  residenceExcluded?: string[];
   /** Must already be allowed to work in one of these countries (no visa sponsorship). */
   workAuth?: string[];
   degreeTypes?: DegreeType[];
@@ -77,6 +83,8 @@ export interface Opportunity {
 export interface Profile {
   age?: number;
   citizenships: string[];
+  /** Country the person lives in now. */
+  residence?: string;
   /** Countries the person may already work in without sponsorship. */
   workAuth: string[];
   degreeType?: DegreeType;

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import data from '../data/opportunities.json';
 import { rank, screen, screenAll } from './screen';
 import type { Opportunity, Profile } from './types';
+import { TOPICS } from './labels';
 
 const list = data as Opportunity[];
 const byId = (id: string) => list.find((o) => o.id === id)!;
@@ -62,6 +63,34 @@ describe('screen', () => {
     const tiers = [...list].sort(rank).map((o) => o.tier);
     expect(tiers.indexOf(2)).toBeGreaterThan(tiers.lastIndexOf(1));
     expect(tiers.indexOf(null)).toBeGreaterThan(tiers.lastIndexOf(2));
+  });
+
+  it('every topic used by an entry exists in the form', () => {
+    const known = new Set(TOPICS.map((t) => t.id));
+    for (const o of list) for (const t of o.rules.topics ?? []) expect(known.has(t), `${o.id}: ${t}`).toBe(true);
+  });
+
+  it('ids are unique', () => {
+    expect(new Set(list.map((o) => o.id)).size).toBe(list.length);
+  });
+
+  it('a Ghanaian woman in a US STEM PhD passes AAUW; a US citizen does not', () => {
+    const o = byId('aauw-international');
+    const p: Profile = { ...base, citizenships: ['GH'], institutionCountry: 'US', studyMode: 'full_time', degreeType: 'phd', topics: ['engineering'] };
+    expect(screen(o, p).verdict).toBe('eligible');
+    expect(screen(o, { ...p, citizenships: ['US'] }).verdict).toBe('out');
+  });
+
+  it('Mo Ibrahim age rule never rules out a woman with children under 45', () => {
+    const o = byId('ibrahim-leadership');
+    expect(screen(o, { ...base, citizenships: ['NG'], age: 42 }).verdict).toBe('eligible');
+    expect(screen(o, { ...base, citizenships: ['NG'], age: 46 }).verdict).toBe('out');
+  });
+
+  it('Mandela Washington rules out an African citizen living in the US', () => {
+    const r = screen(byId('mandela-washington'), { ...base, citizenships: ['GH'], residence: 'US', age: 30 });
+    expect(r.verdict).toBe('out');
+    expect(screen(byId('mandela-washington'), { ...base, citizenships: ['GH'], residence: 'GH', age: 30 }).verdict).toBe('eligible');
   });
 
   it('every entry has a source link and a checked date, and verified entries have a verified date', () => {
