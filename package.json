@@ -4,7 +4,6 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Screens out the fellowships you can't get, and ranks the rest by what they pay for.",
-  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
