@@ -14,6 +14,11 @@ describe('screen', () => {
     expect(g.out).toHaveLength(0);
   });
 
+  it('nothing counts as eligible on an empty form when it has any rule', () => {
+    const g = screenAll(list, base);
+    for (const r of g.eligible) expect(Object.keys(r.opportunity.rules).filter((k) => k !== 'notes')).toHaveLength(0);
+  });
+
   it('rules out a professional doctorate from Newcombe and names why', () => {
     const r = screen(byId('newcombe-dissertation'), { ...base, degreeType: 'professional' });
     expect(r.verdict).toBe('out');

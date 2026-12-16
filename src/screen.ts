@@ -34,6 +34,8 @@ export function screen(o: Opportunity, p: Profile): Result {
     else if (!p.citizenships.some((c) => r.citizenshipOnly!.includes(c)))
       say('citizenship', 'fail', `Only for citizens of ${who}.`);
   }
+  if (r.citizenshipExcluded?.length && !p.citizenships.length && !r.citizenshipOnly?.length)
+    say('citizenship', 'unknown', `Not open to citizens of ${listCountries(r.citizenshipExcluded)}. Add your citizenship to check.`);
   if (r.citizenshipExcluded?.length && p.citizenships.length) {
     const blocked = p.citizenships.filter((c) => r.citizenshipExcluded!.includes(c));
     const allowed = p.citizenships.filter((c) => !r.citizenshipExcluded!.includes(c));
