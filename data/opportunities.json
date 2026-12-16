@@ -1,0 +1,196 @@
+[
+  {
+    "id": "newcombe-dissertation",
+    "name": "Charlotte W. Newcombe Doctoral Dissertation Fellowship",
+    "sponsor": "Institute for Citizens & Scholars",
+    "summary": "One year of support to finish a dissertation where religious or ethical values are a central concern. Humanities and social sciences, plus STEM work centered on ethics or values.",
+    "url": "https://newcombefoundation.org/FELLOWSHIPS/",
+    "tier": 1,
+    "benefit": "Funding for the final year of dissertation writing.",
+    "rules": {
+      "degreeTypes": ["phd"],
+      "stages": ["candidate"],
+      "studyModes": ["full_time", "part_time"],
+      "institutionCountries": ["US"],
+      "topics": ["religion_ethics_values"],
+      "reasons": {
+        "degreeType": "PhD or ThD only. The source names professional doctorates (EdD, DMin, PsyD, JD) as not eligible.",
+        "stage": "You must be ABD by the deadline, with your proposal approved.",
+        "studyMode": "Distance and online programs are not eligible. The program must be campus-based.",
+        "topic": "Religious or ethical values must be central to the dissertation."
+      },
+      "notes": [
+        "Must be your first doctorate.",
+        "You must not have held a similar national award for your final dissertation year.",
+        "The dissertation must be finished within the award year."
+      ]
+    },
+    "cycle": "2027-28",
+    "deadline": null,
+    "amount": "$33,500",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://newcombefoundation.org/FELLOWSHIPS/"
+  },
+  {
+    "id": "govai-dc-summer",
+    "name": "GovAI DC Summer Fellowship",
+    "sponsor": "Centre for the Governance of AI (GovAI)",
+    "summary": "A paid summer in Washington, DC working on AI governance research or policy with mentors. Open to early-career people, career changers and strong undergraduates. No degree requirement.",
+    "url": "https://www.governance.ai/opportunities",
+    "tier": 1,
+    "benefit": "Paid stipend plus travel support to DC.",
+    "rules": {
+      "workAuth": ["US"],
+      "topics": ["ai_governance"],
+      "reasons": {
+        "workAuth": "You need the right to work in the US. GovAI says it does not sponsor visas."
+      },
+      "notes": [
+        "In person in Washington, DC for the summer. Part-time is possible only for people already doing relevant work in DC.",
+        "GovAI also runs a UK summer fellowship in London with its own rules."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": "$24,500",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.governance.ai/post/dc-summer-fellowship-2027"
+  },
+  {
+    "id": "lawai-summer-us",
+    "name": "Institute for Law & AI Summer Research Fellowship (US)",
+    "sponsor": "Institute for Law & AI (LawAI)",
+    "summary": "A paid 10-week research fellowship on AI law and policy with a mentor, focused on US law. Fellows write reports, law review articles or research for LawAI projects.",
+    "url": "https://law-ai.org/",
+    "tier": 1,
+    "benefit": "Weekly stipend, relocation stipend for fellows who move to DC, and travel to a convening week.",
+    "rules": {
+      "topics": ["ai_governance", "law"],
+      "notes": [
+        "You need formal US legal study or comparable professional experience with US AI law and policy.",
+        "Full-time for 10 weeks, generally based in Washington, DC. Remote only case by case.",
+        "You need visa or work permission for where you are based. They try to sponsor but do not promise it."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": "2027-01-29",
+    "amount": "$2,000 per week, plus a $10,000 relocation and housing stipend",
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://law-ai.org/?p=37211"
+  },
+  {
+    "id": "fulbright-us-student",
+    "name": "Fulbright U.S. Student Program",
+    "sponsor": "U.S. Department of State",
+    "summary": "Grants for US citizens to study, research or teach abroad for an academic year. Doctoral students can use it for dissertation fieldwork.",
+    "url": "https://us.fulbrightonline.org/",
+    "tier": 1,
+    "benefit": "Covers travel and living costs in the host country for the grant period.",
+    "rules": {
+      "citizenshipOnly": ["US"],
+      "reasons": {
+        "citizenship": "US citizens or nationals only. Permanent residents are not eligible."
+      },
+      "notes": [
+        "Not open if you already hold a PhD.",
+        "Not open if you lived abroad for 5 or more of the last 6 years.",
+        "Each host country has its own rules, including on dual citizens. Read the country page.",
+        "Not a US citizen? Look at the Fulbright Foreign Student Program in your home country instead."
+      ]
+    },
+    "cycle": "2028-29",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://us.fulbrightonline.org/about/eligibility"
+  },
+  {
+    "id": "wara-predoctoral",
+    "name": "WARA Pre-Doctoral Fellowship",
+    "sponsor": "West African Research Association",
+    "summary": "Supports a short research trip to West Africa to prepare a doctoral proposal or terminal-degree research. Priority goes to students before the dissertation stage.",
+    "url": "https://www.bu.edu/wara/",
+    "tier": 2,
+    "benefit": "Round-trip travel to West Africa plus a small stipend.",
+    "rules": {
+      "citizenshipOnly": ["US"],
+      "institutionCountries": ["US"],
+      "degreeTypes": ["phd", "professional", "masters"],
+      "topics": ["africa"],
+      "reasons": {
+        "citizenship": "US citizens only.",
+        "topic": "The research must take place in West Africa."
+      },
+      "notes": [
+        "Master's applicants qualify only in terminal degrees such as an MFA or MPH.",
+        "Priority goes to pre-dissertation students.",
+        "Speaking a local language is preferred, not required."
+      ]
+    },
+    "cycle": "2027",
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://grad.uchicago.edu/fellowship/west-african-research-association-pre-doctoral-fellowship/"
+  },
+  {
+    "id": "acu-kcfp-phd",
+    "name": "King's Commonwealth Fellowship Programme: PhDs",
+    "sponsor": "Association of Commonwealth Universities (ACU)",
+    "summary": "Support for PhD candidates and staff at ACU member universities in Commonwealth small island developing states, in four research areas.",
+    "url": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/the-king-s-commonwealth-fellowship-programme/",
+    "tier": null,
+    "benefit": "The source page does not say what the award pays for.",
+    "rules": {
+      "citizenshipOnly": ["MU", "SC", "MV", "AG", "BS", "BB", "BZ", "DM", "GD", "GY", "JM", "KN", "LC", "VC", "KY", "TT", "FJ", "KI", "NR", "PG", "WS", "SB", "TO", "TV", "VU"],
+      "citizenshipLabel": "25 Commonwealth small island developing states (refugee status there also counts)",
+      "institutionCountries": ["MU", "SC", "MV", "AG", "BS", "BB", "BZ", "DM", "GD", "GY", "JM", "KN", "LC", "VC", "KY", "TT", "FJ", "KI", "NR", "PG", "WS", "SB", "TO", "TV", "VU"],
+      "institutionLabel": "an ACU member university in a Commonwealth small island developing state",
+      "degreeTypes": ["phd"],
+      "topics": ["climate", "education", "engineering", "health"],
+      "notes": [
+        "Needs a master's degree or equivalent experience.",
+        "University staff in these states can apply without being enrolled in a PhD.",
+        "The source describes the 2025/26 cohort. It may not run again."
+      ]
+    },
+    "cycle": null,
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/the-king-s-commonwealth-fellowship-programme/phds-application-guidance"
+  },
+  {
+    "id": "rand-cast",
+    "name": "RAND Center on AI, Security, and Technology (CAST) fellowships",
+    "sponsor": "RAND",
+    "summary": "RAND CAST works on AI and security policy. We could not find published fellowship rules for 2027, so this entry screens nothing yet.",
+    "url": "https://www.rand.org/global-and-emerging-risks/centers/ai-security-and-technology.html",
+    "tier": null,
+    "benefit": "Not published.",
+    "rules": {
+      "topics": ["ai_governance"],
+      "rulesUnknown": true,
+      "notes": ["Look on RAND's jobs portal and the CAST page for current openings."]
+    },
+    "cycle": null,
+    "deadline": null,
+    "amount": null,
+    "verified": false,
+    "lastVerified": null,
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.rand.org/global-and-emerging-risks/centers/ai-security-and-technology/get-involved.html"
+  }
+]

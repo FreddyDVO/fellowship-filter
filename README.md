@@ -1,0 +1,77 @@
+# Fellowship Filter
+
+Tell it who you are. It removes the fellowships you can't get, names the reason, and ranks the rest by what they pay for.
+
+Live at [research.frederickcoleman.com/fellowships](https://research.frederickcoleman.com/fellowships).
+
+## Who it's for
+
+- Diaspora and Global South researchers, who lose hours reading eligibility pages only to hit a citizenship rule in the last paragraph.
+- Working professionals in part-time, applied or professional doctorates (DEng, DBA, EdD, DrPH), who are quietly excluded from many "doctoral" awards.
+
+## How it works
+
+You answer up to nine questions: age, citizenship (all of them), where you can already work, degree type, stage, how you study, where your university is, financial need, and your topics.
+
+Each opportunity lands in one of three lists:
+
+| List | Meaning |
+| --- | --- |
+| **You can apply** | You pass every rule the source publishes. |
+| **Check first** | You skipped a question this award depends on, or the source publishes no rules. |
+| **Ruled out** | At least one rule excludes you. Every disqualifier is listed in plain words. |
+
+A skipped question never rules you out. Ruled-out awards stay visible, so you can see exactly why.
+
+Within each list, awards rank by what they pay for:
+
+1. Stipend or tuition
+2. Research travel and fieldwork
+3. Conference and publication support
+4. Recognition only
+
+## Honesty rules
+
+- Name disqualifiers plainly. "Not open to professional doctorates" beats "eligibility varies".
+- An entry is **Unverified** until a person checks it against the source for the current cycle and records a `last_verified` date.
+- Amounts and deadlines are stored but **not shown** until an entry is verified.
+- Every entry links its source and the date its rules were read.
+
+## Stack
+
+- React + TypeScript + Vite, static, no tracking. Screening runs in the browser; nothing you enter is sent anywhere.
+- Supabase Postgres holds the list. Visitors read through the anon key; row level security allows `SELECT` on published rows and nothing else.
+- If Supabase is unreachable, the page uses the copy in `data/opportunities.json` bundled at build time.
+- Hosted on Vercel and served under Praxium's domain through a rewrite.
+
+## Data
+
+`data/opportunities.json` is the source of truth for the repo. `npm run seed-sql` regenerates `supabase/seed.sql` from it. Each entry:
+
+| Field | Notes |
+| --- | --- |
+| `tier` | 1 to 4 as above, or `null` if the source doesn't say |
+| `rules` | `minAge`, `maxAge`, `citizenshipOnly`, `citizenshipExcluded`, `workAuth`, `degreeTypes`, `stages`, `studyModes`, `institutionCountries`, `needBased`, `topics`, `rulesUnknown`, plus `reasons` (plain-language overrides) and `notes` (rules the filter can't screen) |
+| `verified`, `lastVerified` | Set only after a person checks the source for this cycle |
+| `checkedOn` | When the rules were last read from the source |
+
+Country values are ISO 3166-1 alpha-2 codes.
+
+## Develop
+
+```sh
+npm install
+npm run dev      # http://localhost:5173/fellowships/
+npm test
+npm run build    # outputs dist/fellowships
+```
+
+Copy `.env.example` to `.env.local` to read from Supabase. Without it, the bundled data is used.
+
+Setup for Supabase, Vercel and the Praxium rewrite is in [docs/SETUP.md](docs/SETUP.md).
+
+## Corrections
+
+Found a wrong rule or a dead link? Open an issue with the source link.
+
+Built by [Frederick R. Coleman](https://research.frederickcoleman.com/).
