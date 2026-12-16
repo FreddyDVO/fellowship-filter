@@ -73,3 +73,17 @@ button.link { margin-top: 18px; border: 0; background: none; color: var(--navy);
 .why.check { background: var(--amber-bg); color: var(--amber); }
 .why.also { background: #f1f4f8; }
 .footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Site bar shared with the Praxium landing page at research.frederickcoleman.com */
+.sitebar { background: #001e44; color: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.sitebar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; }
+.sitebar a { color: inherit; text-decoration: none; }
+.sitebar-home { display: flex; align-items: center; gap: 12px; border-radius: 8px; }
+.sitebar-home:focus-visible, .sitebar-project:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: 3px; }
+.sitebar-home img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+.sitebar-home strong { display: block; font-size: 14px; line-height: 1.25; }
+.sitebar-home small { display: block; font-size: 12px; line-height: 1.25; color: rgba(150, 190, 230, 0.85); }
+.sitebar-home:hover small { color: #fff; }
+.sitebar-project { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.85); border-radius: 8px; }
+.sitebar-project img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); flex-shrink: 0; }
+@media (max-width: 560px) { .sitebar-inner { padding: 10px 16px; } .sitebar-project span { display: none; } }

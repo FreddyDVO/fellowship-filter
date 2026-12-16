@@ -3,13 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#001e44" />
     <title>Fellowship Filter</title>
     <meta name="description" content="Enter your age, citizenship, degree and stage. The Fellowship Filter removes the fellowships you can't get and says why." />
     <meta property="og:title" content="Fellowship Filter" />
     <meta property="og:description" content="Screens out the fellowships you can't get, and ranks the rest by what they pay for." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a5f'/%3E%3Cpath d='M8 9h16l-6 8v6l-4 2v-8z' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
+    <header class="sitebar">
+      <div class="sitebar-inner">
+        <a class="sitebar-home" href="https://research.frederickcoleman.com/" aria-label="Back to Praxium, research.frederickcoleman.com">
+          <img src="/praxium.png" alt="" width="32" height="32" />
+          <div><strong>Praxium</strong><small>&larr; research.frederickcoleman.com</small></div>
+        </a>
+        <a class="sitebar-project" href="./" aria-label="Fellowship Filter, top of page">
+          <span>Fellowship Filter</span>
+          <img src="/logo.svg" alt="" width="36" height="36" />
+        </a>
+      </div>
+    </header>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
