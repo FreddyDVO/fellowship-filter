@@ -36,7 +36,6 @@ export default function App() {
   return (
     <div className="page">
       <header className="hero">
-        <p className="eyebrow">A public tool by Frederick R. Coleman</p>
         <h1>Fellowship Filter</h1>
         <p className="lede">
           Tell it who you are. It removes the fellowships you can't get, names the reason, and ranks the rest by what
