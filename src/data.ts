@@ -50,7 +50,7 @@ const fromRow = (r: Row): Opportunity => ({
 export async function loadOpportunities(): Promise<{ list: Opportunity[]; source: Source }> {
   if (URL_ && KEY) {
     try {
-      const res = await fetch(`${URL_}/rest/v1/opportunities?select=*&published=eq.true`, {
+      const res = await fetch(`${URL_}/rest/v1/fellowship_opportunities?select=*&published=eq.true`, {
         headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
       });
       if (res.ok) {

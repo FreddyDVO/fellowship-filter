@@ -2,17 +2,19 @@
 
 About 15 minutes. Do these in order.
 
-## 1. Supabase (new project, separate from Praxium)
+## 1. Supabase (shared public project, separate from Praxium)
 
-1. [supabase.com/dashboard](https://supabase.com/dashboard) > **New project**. Name `fellowship-filter`. Pick the region closest to most visitors. Save the database password in your password manager; the app never needs it.
-2. **SQL Editor** > New query > paste `supabase/schema.sql` > **Run**.
-3. New query > paste `supabase/seed.sql` > **Run**. You should see 7 rows in **Table Editor > opportunities**.
-4. **Project Settings > API**: copy the **Project URL** and the **anon / publishable** key. Do not copy the `service_role` or `sb_secret_` key.
+The Fellowship Filter and the African AI Governance Tracker share one Supabase project, `fellowship-filter`, because the free plan allows two projects and Praxium uses the other. Everything this app creates is prefixed `fellowship_` so it can't collide with the tracker's tables. Never put Praxium data in this project.
+
+1. Open the `fellowship-filter` project in [supabase.com/dashboard](https://supabase.com/dashboard). (If it doesn't exist yet: **New project**, name `fellowship-filter`, save the database password in your password manager; the app never needs it.)
+2. **SQL Editor** > New query > paste `supabase/schema.sql` > **Run**. It only creates `fellowship_opportunities` and `fellowship_touch_updated_at()` and is safe to re-run.
+3. New query > paste `supabase/seed.sql` > **Run**. You should see 7 rows in **Table Editor > fellowship_opportunities**.
+4. **Project Settings > API**: copy the **Project URL** and the **anon / publishable** key (the tracker uses the same two values). Do not copy the `service_role` or `sb_secret_` key.
 
 Check it's read-only: in a terminal,
 
 ```sh
-curl -s -X PATCH "$URL/rest/v1/opportunities?id=eq.rand-cast" \
+curl -s -X PATCH "$URL/rest/v1/fellowship_opportunities?id=eq.rand-cast" \
   -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" -d '{"name":"x"}'
 ```

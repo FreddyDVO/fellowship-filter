@@ -2,11 +2,14 @@
 -- Run once in the Supabase SQL editor of the fellowship-filter project
 -- (NOT the Praxium project). Then run seed.sql.
 --
+-- That project is shared with the African AI Governance Tracker, so every
+-- object here is prefixed fellowship_. Don't add unprefixed names.
+--
 -- Visitors read with the anon (publishable) key. They can SELECT published
 -- rows and nothing else. You edit rows in the Table Editor, which uses your
 -- dashboard login, not the anon key.
 
-create table if not exists public.opportunities (
+create table if not exists public.fellowship_opportunities (
   id            text primary key,
   name          text not null,
   sponsor       text not null,
@@ -28,26 +31,26 @@ create table if not exists public.opportunities (
   constraint https_links check (url like 'https://%' and source_url like 'https://%')
 );
 
-create or replace function public.touch_updated_at() returns trigger
+create or replace function public.fellowship_touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;
 end $$;
 
-drop trigger if exists opportunities_touch on public.opportunities;
-create trigger opportunities_touch before update on public.opportunities
-  for each row execute function public.touch_updated_at();
+drop trigger if exists fellowship_opportunities_touch on public.fellowship_opportunities;
+create trigger fellowship_opportunities_touch before update on public.fellowship_opportunities
+  for each row execute function public.fellowship_touch_updated_at();
 
-alter table public.opportunities enable row level security;
-alter table public.opportunities force row level security;
+alter table public.fellowship_opportunities enable row level security;
+alter table public.fellowship_opportunities force row level security;
 
 -- Read-only for everyone. No insert, update or delete policy exists, so the
 -- API refuses all writes from the anon and authenticated roles.
-drop policy if exists "public read published" on public.opportunities;
-create policy "public read published" on public.opportunities
+drop policy if exists "public read published" on public.fellowship_opportunities;
+create policy "public read published" on public.fellowship_opportunities
   for select to anon, authenticated
   using (published);
 
-revoke all on public.opportunities from anon, authenticated;
-grant select on public.opportunities to anon, authenticated;
+revoke all on public.fellowship_opportunities from anon, authenticated;
+grant select on public.fellowship_opportunities to anon, authenticated;
