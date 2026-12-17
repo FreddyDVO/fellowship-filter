@@ -1,4 +1,4 @@
--- Fellowship Filter: public, read-only data.
+-- Fellowship Finder: public, read-only data.
 -- Run once in the Supabase SQL editor of the fellowship-filter project
 -- (NOT the Praxium project). Then run seed.sql.
 --
