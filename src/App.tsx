@@ -36,7 +36,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="hero">
-        <h1>Fellowship Filter</h1>
+        <h1>Fellowship Finder</h1>
         <p className="lede">
           Tell it who you are. It removes the fellowships you can't get, names the reason, and ranks the rest by what
           they pay for.

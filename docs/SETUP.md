@@ -4,7 +4,7 @@ About 15 minutes. Do these in order.
 
 ## 1. Supabase (shared public project, separate from Praxium)
 
-The Fellowship Filter and the African AI Governance Tracker share one Supabase project, `fellowship-filter`, because the free plan allows two projects and Praxium uses the other. Everything this app creates is prefixed `fellowship_` so it can't collide with the tracker's tables. Never put Praxium data in this project.
+The Fellowship Finder and the African AI Governance Tracker share one Supabase project, `fellowship-filter`, because the free plan allows two projects and Praxium uses the other. Everything this app creates is prefixed `fellowship_` so it can't collide with the tracker's tables. Never put Praxium data in this project.
 
 1. Open the `fellowship-filter` project in [supabase.com/dashboard](https://supabase.com/dashboard). (If it doesn't exist yet: **New project**, name `fellowship-filter`, save the database password in your password manager; the app never needs it.)
 2. **SQL Editor** > New query > paste `supabase/schema.sql` > **Run**. It only creates `fellowship_opportunities` and `fellowship_touch_updated_at()` and is safe to re-run.
@@ -33,8 +33,23 @@ It must return a permission error.
 
 Merge the Praxium PR that adds the `/fellowships` rewrite and the Projects section. After it deploys, `https://research.frederickcoleman.com/fellowships` shows this app.
 
+## 4. CSV uploads (admin page)
+
+Lets you update the list by uploading a CSV at `/fellowships/#admin`. Visitors stay read-only.
+
+1. Supabase **SQL Editor** > New query > paste `supabase/admin.sql` > **Run**. It adds `fellowship_admins` and admin-only insert/update policies. Safe to re-run.
+2. **Authentication > Users > Add user > Create new user**: your email and a strong password from your password manager, **Auto Confirm User** on.
+3. In the SQL editor, make that user the admin (use the email from step 2):
+
+   ```sql
+   insert into public.fellowship_admins (user_id)
+     select id from auth.users where email = 'YOUR-EMAIL' on conflict do nothing;
+   ```
+4. **Authentication > Sign In / Providers**: turn off **Allow new users to sign up**. Not strictly needed (a stranger's account can't write without a `fellowship_admins` row), but there's no reason to allow it. This project is shared with the governance tracker, which has no sign-in, so this changes nothing there.
+5. Open `https://research.frederickcoleman.com/fellowships/#admin`, sign in, and follow [CSV.md](CSV.md).
+
 ## Editing the list
 
-Edit rows in Supabase **Table Editor**. The site picks up changes on the next page load; no redeploy needed. To mark an entry verified, set `verified = true` and `last_verified` to today. The database refuses `verified = true` without a date.
+Upload a CSV on the admin page (step 4), or edit rows in Supabase **Table Editor**. The site picks up changes on the next page load; no redeploy needed. To mark an entry verified, set `verified = true` and `last_verified` to today. The database refuses `verified = true` without a date.
 
 Keep `data/opportunities.json` in step when you can (it's the offline fallback and the public dataset on GitHub).

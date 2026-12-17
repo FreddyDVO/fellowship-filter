@@ -6,7 +6,7 @@ export type Source = 'live' | 'bundled';
 const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-interface Row {
+export interface Row {
   id: string;
   name: string;
   sponsor: string;
@@ -24,7 +24,7 @@ interface Row {
   source_url: string;
 }
 
-const fromRow = (r: Row): Opportunity => ({
+export const fromRow = (r: Row): Opportunity => ({
   id: r.id,
   name: r.name,
   sponsor: r.sponsor,
