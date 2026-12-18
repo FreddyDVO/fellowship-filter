@@ -106,3 +106,5 @@ button.link.inline { margin: 0; }
 .success { background: var(--green-bg); color: var(--green); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 0; }
 .bad { color: var(--red); }
 code { background: #eef2f7; border-radius: 4px; padding: 0 4px; font-size: 0.92em; }
+.admin-link { display: inline-block; margin-top: 4px; border: 1px solid #c9d0da; border-radius: 8px; padding: 6px 12px; text-decoration: none; color: var(--muted); font-size: 13px; }
+.admin-link:hover { color: var(--navy); border-color: var(--navy); }

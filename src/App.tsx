@@ -196,6 +196,11 @@ export default function App() {
           <a href="https://github.com/FreddyDVO/fellowship-filter">Source and data on GitHub</a>. Spot a wrong rule?
           Open an issue there.
         </p>
+        <p>
+          <a className="admin-link" href="#admin">
+            Admin sign in
+          </a>
+        </p>
       </footer>
     </div>
   );
