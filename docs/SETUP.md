@@ -48,6 +48,16 @@ Lets you update the list by uploading a CSV at `/fellowships/#admin`. Visitors s
 4. **Authentication > Sign In / Providers**: turn off **Allow new users to sign up**. Not strictly needed (a stranger's account can't write without a `fellowship_admins` row), but there's no reason to allow it. This project is shared with the governance tracker, which has no sign-in, so this changes nothing there.
 5. Open `https://research.frederickcoleman.com/fellowships/#admin`, sign in, and follow [CSV.md](CSV.md).
 
+## 5. Keeping Supabase awake
+
+Supabase pauses free projects that get too little database activity over a week. `vercel.json` schedules `/api/keep-alive` four times a day; each call reads one row from this app's table and one from the governance tracker's. It uses the variables from step 2, so there is nothing to set up.
+
+- **Check it works:** open `https://fellowship-filter.vercel.app/api/keep-alive`. It should say `"status":"ok"`. Scheduled runs are listed in Vercel under **Observability > Schedules > Cron Jobs**.
+- **Get an email if it breaks (optional):** Vercel does not email you when a scheduled call fails. Add an HTTP(s) monitor for that URL in UptimeRobot.
+- **Not a guarantee:** Supabase says a few requests a day is "usually" enough and publishes no exact number. Only a paid plan is exempt from pausing. If the project does pause, both sites keep working from their bundled copies, and you can restore it from the Supabase dashboard within a year.
+
+Don't rename or drop `governance_entries` or `fellowship_opportunities` without updating `api/keep-alive.ts`.
+
 ## Editing the list
 
 Upload a CSV on the admin page (step 4), or edit rows in Supabase **Table Editor**. The site picks up changes on the next page load; no redeploy needed. To mark an entry verified, set `verified = true` and `last_verified` to today. The database refuses `verified = true` without a date.
