@@ -52,13 +52,13 @@ Several big names are missing on purpose. Programs that are paused or suspended 
 ## Stack
 
 - React + TypeScript + Vite, static, no tracking. Screening runs in the browser; nothing you enter is sent anywhere.
-- Supabase Postgres holds the list. Visitors read through the anon key; row level security allows `SELECT` on published rows and nothing else. Signed-in admins can insert and update through the CSV upload; nobody can delete through the API.
+- Supabase Postgres holds the list. Visitors read through the anon key; row level security allows `SELECT` on published rows and nothing else. Signed-in admins can insert, update, remove and restore on the admin page; nobody can delete through the API.
 - If Supabase is unreachable, the page uses the copy in `data/opportunities.json` bundled at build time.
 - Hosted on Vercel and served under Praxium's domain through a rewrite.
 
 ## Updating the list
 
-Sign in at [/fellowships/#admin](https://research.frederickcoleman.com/fellowships/#admin) and upload a CSV. The page validates every row, shows what will be added and changed, and saves only when you confirm. Column names and allowed values are in [docs/CSV.md](docs/CSV.md). Only accounts in `fellowship_admins` can write (see [docs/SETUP.md](docs/SETUP.md) step 4).
+Sign in at [/fellowships/#admin](https://research.frederickcoleman.com/fellowships/#admin) and upload a CSV. The page validates every row, shows what will be added and changed, and saves only when you confirm. Column names and allowed values are in [docs/CSV.md](docs/CSV.md). The same page has Edit and Remove buttons for each entry; removed entries are hidden from visitors and can be restored. Only accounts in `fellowship_admins` can write (see [docs/SETUP.md](docs/SETUP.md) step 4).
 
 ## Data
 

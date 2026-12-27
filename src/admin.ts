@@ -83,6 +83,22 @@ const toRow = (o: AdminRow) => ({
   published: o.published,
 });
 
+/**
+ * Take an entry off the public site, or put it back. The row stays in the
+ * table with published = false, so it can be restored and a re-run of
+ * seed.sql doesn't bring it back.
+ */
+export async function setPublished(s: Session, id: string, published: boolean): Promise<void> {
+  const res = await fetch(`${URL_}/rest/v1/fellowship_opportunities?id=eq.${encodeURIComponent(id)}&select=id`, {
+    method: 'PATCH',
+    headers: headers(s, { 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+    body: JSON.stringify({ published }),
+  });
+  if (!res.ok) throw new Error(await errorText(res));
+  // Row level security skips rows without an error, so check one came back.
+  if (((await res.json()) as unknown[]).length !== 1) throw new Error('No entry was changed. Reload the page and try again.');
+}
+
 /** One request, one statement: either every row saves or none do. */
 export async function saveRows(s: Session, rows: AdminRow[]): Promise<void> {
   if (!rows.length) return;

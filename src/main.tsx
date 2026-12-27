@@ -4,7 +4,7 @@ import App from './App';
 import Admin from './Admin';
 import './styles.css';
 
-/** #admin opens the CSV upload page; anything else is the public tool. */
+/** #admin opens the admin page; anything else is the public tool. */
 function Root() {
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {

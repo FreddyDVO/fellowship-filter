@@ -153,37 +153,44 @@ const normHeader = (h: string) =>
 const fmtList = (v: unknown) => (Array.isArray(v) ? v.join(` ${LIST_SEP} `) : '');
 const fmtBool = (v: unknown) => (v === true ? 'true' : v === false ? 'false' : '');
 
-export function rowsToCsv(list: AdminRow[]): string {
-  const out: string[][] = [COLUMNS];
-  for (const o of list) {
-    const r = o.rules ?? {};
-    const rec: Record<string, string> = {
-      id: o.id,
-      name: o.name,
-      sponsor: o.sponsor,
-      summary: o.summary,
-      url: o.url,
-      source_url: o.sourceUrl,
-      benefit: o.benefit,
-      tier: o.tier == null ? '' : String(o.tier),
-      cycle: o.cycle ?? '',
-      deadline: o.deadline ?? '',
-      amount: o.amount ?? '',
-      verified: fmtBool(o.verified),
-      last_verified: o.lastVerified ?? '',
-      checked_on: o.checkedOn ?? '',
-      published: fmtBool(o.published),
-    };
-    for (const [col, key] of Object.entries(RULE_COLUMNS) as [RuleCol, keyof Rules][]) {
-      const v = r[key];
-      rec[col] = Array.isArray(v) ? fmtList(v) : typeof v === 'boolean' ? fmtBool(v) : v == null ? '' : String(v);
-    }
-    for (const [col, key] of Object.entries(REASON_COLUMNS) as [ReasonCol, RuleKey][]) {
-      rec[col] = r.reasons?.[key] ?? '';
-    }
-    out.push(COLUMNS.map((c) => rec[c]));
+/** One opportunity as column name to cell text. */
+export function toCells(o: AdminRow): Record<string, string> {
+  const r = o.rules ?? {};
+  const rec: Record<string, string> = {
+    id: o.id,
+    name: o.name,
+    sponsor: o.sponsor,
+    summary: o.summary,
+    url: o.url,
+    source_url: o.sourceUrl,
+    benefit: o.benefit,
+    tier: o.tier == null ? '' : String(o.tier),
+    cycle: o.cycle ?? '',
+    deadline: o.deadline ?? '',
+    amount: o.amount ?? '',
+    verified: fmtBool(o.verified),
+    last_verified: o.lastVerified ?? '',
+    checked_on: o.checkedOn ?? '',
+    published: fmtBool(o.published),
+  };
+  for (const [col, key] of Object.entries(RULE_COLUMNS) as [RuleCol, keyof Rules][]) {
+    const v = r[key];
+    rec[col] = Array.isArray(v) ? fmtList(v) : typeof v === 'boolean' ? fmtBool(v) : v == null ? '' : String(v);
   }
-  return toCsv(out);
+  for (const [col, key] of Object.entries(REASON_COLUMNS) as [ReasonCol, RuleKey][]) {
+    rec[col] = r.reasons?.[key] ?? '';
+  }
+  return rec;
+}
+
+export function rowsToCsv(list: AdminRow[]): string {
+  return toCsv([
+    COLUMNS,
+    ...list.map((o) => {
+      const cells = toCells(o);
+      return COLUMNS.map((c) => cells[c]);
+    }),
+  ]);
 }
 
 export const templateCsv = () => toCsv([COLUMNS]);
@@ -418,6 +425,19 @@ export function planImport(text: string, existing: AdminRow[]): ImportPlan {
     else plan.unchanged++;
   });
   return plan;
+}
+
+/**
+ * Applies edited cells to one stored row, with the same checks as an import.
+ * `after` is null when nothing changed.
+ */
+export function planEdit(cells: Record<string, string>, before: AdminRow): { errors: string[]; after: AdminRow | null } {
+  const cols = ['id', ...Object.keys(cells).filter((c) => c !== 'id')];
+  const plan = planImport(toCsv([cols, cols.map((c) => (c === 'id' ? before.id : cells[c]))]), [before]);
+  return {
+    errors: [...plan.fileErrors, ...plan.rowErrors.flatMap((r) => r.messages)],
+    after: plan.changed[0]?.after ?? null,
+  };
 }
 
 /** Stable JSON so key order never counts as a change. */
