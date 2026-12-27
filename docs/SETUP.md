@@ -33,9 +33,9 @@ It must return a permission error.
 
 Merge the Praxium PR that adds the `/fellowships` rewrite and the Projects section. After it deploys, `https://research.frederickcoleman.com/fellowships` shows this app.
 
-## 4. CSV uploads (admin page)
+## 4. Admin page
 
-Lets you update the list by uploading a CSV at `/fellowships/#admin`. Visitors stay read-only.
+Lets you update the list by uploading a CSV, and edit, remove or restore entries one at a time, at `/fellowships/#admin`. Visitors stay read-only.
 
 1. Supabase **SQL Editor** > New query > paste `supabase/admin.sql` > **Run**. It adds `fellowship_admins` and admin-only insert/update policies. Safe to re-run.
 2. **Authentication > Users > Add user > Create new user**: your email and a strong password from your password manager, **Auto Confirm User** on.
@@ -45,7 +45,7 @@ Lets you update the list by uploading a CSV at `/fellowships/#admin`. Visitors s
    insert into public.fellowship_admins (user_id)
      select id from auth.users where email = 'YOUR-EMAIL' on conflict do nothing;
    ```
-4. **Authentication > Sign In / Providers**: turn off **Allow new users to sign up**. Not strictly needed (a stranger's account can't write without a `fellowship_admins` row), but there's no reason to allow it. This project is shared with the governance tracker, which has no sign-in, so this changes nothing there.
+4. **Authentication > Sign In / Providers**: turn off **Allow new users to sign up**. Not strictly needed (a stranger's account can't write without a `fellowship_admins` row), but there's no reason to allow it. The governance tracker shares this project and its admin page uses the same user, so this covers both.
 5. Open `https://research.frederickcoleman.com/fellowships/#admin`, sign in, and follow [CSV.md](CSV.md).
 
 ## 5. Keeping Supabase awake
@@ -60,6 +60,8 @@ Don't rename or drop `governance_entries` or `fellowship_opportunities` without 
 
 ## Editing the list
 
-Upload a CSV on the admin page (step 4), or edit rows in Supabase **Table Editor**. The site picks up changes on the next page load; no redeploy needed. To mark an entry verified, set `verified = true` and `last_verified` to today. The database refuses `verified = true` without a date.
+Press **Edit** next to an entry on the admin page (step 4), upload a CSV there, or edit rows in Supabase **Table Editor**. The site picks up changes on the next page load; no redeploy needed. To mark an entry verified, set `verified = true` and `last_verified` to today. The database refuses `verified = true` without a date.
+
+To take an entry off the site, press **Remove** next to it on the admin page. It is hidden, not deleted, and `seed.sql` only adds missing entries, so re-running it does not bring it back or undo your edits. The offline fallback still has it until you also delete it from `data/opportunities.json`.
 
 Keep `data/opportunities.json` in step when you can (it's the offline fallback and the public dataset on GitHub).

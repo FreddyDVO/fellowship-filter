@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { adminConfigured, loadAllRows, saveRows, signIn, signOut, type Session } from './admin';
-import { planImport, rowsToCsv, templateCsv, type AdminRow, type ImportPlan } from './csv';
+import { useMemo, useState } from 'react';
+import { adminConfigured, loadAllRows, saveRows, setPublished, signIn, signOut, type Session } from './admin';
+import EntryForm from './EntryForm';
+import { planImport, rowsToCsv, templateCsv, type AdminRow } from './csv';
 
 const DOCS = 'https://github.com/FreddyDVO/fellowship-filter/blob/main/docs/CSV.md';
 
@@ -71,6 +72,12 @@ export default function Admin() {
         reload={async () => setRows(await loadAllRows(session))}
         expired={() => setSession(null)}
       />
+      <Entries
+        session={session}
+        rows={rows}
+        onChanged={(row) => setRows((rs) => rs.map((r) => (r.id === row.id ? row : r)))}
+        expired={() => setSession(null)}
+      />
     </Shell>
   );
 }
@@ -137,9 +144,136 @@ function SignIn({ onSignedIn }: { onSignedIn: (s: Session) => void }) {
   );
 }
 
+function Entries(props: {
+  session: Session;
+  rows: AdminRow[];
+  onChanged: (row: AdminRow) => void;
+  expired: () => void;
+}) {
+  const [q, setQ] = useState('');
+  const [busyId, setBusyId] = useState('');
+  const [last, setLast] = useState<{ row: AdminRow; did: 'Removed' | 'Restored' | 'Saved' } | null>(null);
+  const [editId, setEditId] = useState('');
+  const [err, setErr] = useState('');
+
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = props.rows
+    .filter((r) => words.every((w) => `${r.name} ${r.sponsor} ${r.id}`.toLowerCase().includes(w)))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const live = shown.filter((r) => r.published);
+  const removed = shown.filter((r) => !r.published);
+
+  const change = async (row: AdminRow, published: boolean) => {
+    if (Date.now() > props.session.expiresAt) {
+      props.expired();
+      return;
+    }
+    setBusyId(row.id);
+    setErr('');
+    setLast(null);
+    try {
+      await setPublished(props.session, row.id, published);
+      const after = { ...row, published };
+      props.onChanged(after);
+      setLast({ row: after, did: published ? 'Restored' : 'Removed' });
+    } catch (e) {
+      setErr(`${row.name} was not ${published ? 'restored' : 'removed'}. ${(e as Error).message}`);
+    } finally {
+      setBusyId('');
+    }
+  };
+
+  const list = (rows: AdminRow[]) => (
+    <ul className="entries">
+      {rows.map((r) => (
+        <li key={r.id}>
+          <div>
+            <strong>{r.name}</strong>
+            <div className="small muted">{r.sponsor}</div>
+          </div>
+          <div className="entry-actions">
+            <button
+              type="button"
+              className="entry-btn"
+              disabled={busyId !== ''}
+              aria-label={`Edit ${r.name}`}
+              onClick={() => {
+                setLast(null);
+                setErr('');
+                setEditId(r.id);
+              }}
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              className={r.published ? 'entry-btn remove' : 'entry-btn'}
+              disabled={busyId !== ''}
+              aria-label={`${r.published ? 'Remove' : 'Restore'} ${r.name}`}
+              onClick={() => change(r, !r.published)}
+            >
+              {r.published ? 'Remove' : 'Restore'}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const editing = props.rows.find((r) => r.id === editId);
+  if (editing)
+    return (
+      <EntryForm
+        key={editing.id}
+        row={editing}
+        onCancel={() => setEditId('')}
+        onSave={async (after) => {
+          if (Date.now() > props.session.expiresAt) throw new Error('Your session expired. Copy your changes, then sign out and in again.');
+          await saveRows(props.session, [after]);
+          props.onChanged(after);
+          setLast({ row: after, did: 'Saved' });
+          setEditId('');
+        }}
+      />
+    );
+
+  return (
+    <section className="panel entries-panel">
+      <h2>Edit or remove an entry</h2>
+      <p className="small">
+        Edits show on the site on the next page load. Remove takes an entry off the public site. It moves to Removed below, where you can restore it.
+      </p>
+      <label className="field">
+        <span>Find an entry</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, sponsor or id" />
+      </label>
+      <div role="status">
+        {last && (
+          <p className="success entries-msg">
+            {last.did} {last.row.name}.{' '}
+            {last.did !== 'Saved' && (
+              <button type="button" className="link inline" onClick={() => change(last.row, !last.row.published)}>
+                Undo
+              </button>
+            )}
+          </p>
+        )}
+      </div>
+      {err && <p className="alert" role="alert">{err}</p>}
+      <h3>On the site ({live.length})</h3>
+      {live.length ? list(live) : <p className="small muted">{q ? 'Nothing matches.' : 'No entries.'}</p>}
+      <h3>Removed ({removed.length})</h3>
+      {removed.length ? list(removed) : <p className="small muted">{q ? 'Nothing matches.' : 'No removed entries.'}</p>}
+    </section>
+  );
+}
+
 function Importer(props: { session: Session; rows: AdminRow[]; reload: () => Promise<void>; expired: () => void }) {
   const [fileName, setFileName] = useState('');
-  const [plan, setPlan] = useState<ImportPlan | null>(null);
+  const [csv, setCsv] = useState<string | null>(null);
+  // Recomputed when rows change, so removing an entry can't be undone by an
+  // import preview that was built before it.
+  const plan = useMemo(() => (csv === null ? null : planImport(csv, props.rows)), [csv, props.rows]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
@@ -181,14 +315,14 @@ function Importer(props: { session: Session; rows: AdminRow[]; reload: () => Pro
               if (!f) return;
               setMsg(null);
               setFileName(f.name);
-              setPlan(planImport(await f.text(), props.rows));
+              setCsv(await f.text());
             }}
           />
         </label>
         {fileName && <p className="small muted">File: {fileName}</p>}
         <p className="small muted">
           Column names and allowed values: <a href={DOCS} target="_blank" rel="noopener noreferrer">CSV guide</a>.
-          Rows you leave out of the file are not touched. To hide an opportunity, set <code>published</code> to false.
+          Rows you leave out of the file are not touched. To change or remove just one, use the list below.
         </p>
       </section>
 
@@ -276,7 +410,7 @@ function Importer(props: { session: Session; rows: AdminRow[]; reload: () => Pro
                     kind: 'ok',
                     text: `Saved ${toSave.length} ${toSave.length === 1 ? 'opportunity' : 'opportunities'}. Visitors see the change on their next page load.`,
                   });
-                  setPlan(null);
+                  setCsv(null);
                   setFileName('');
                 } catch (e) {
                   setMsg({ kind: 'err', text: `Nothing was saved. The database said: ${(e as Error).message}` });
@@ -287,7 +421,7 @@ function Importer(props: { session: Session; rows: AdminRow[]; reload: () => Pro
             >
               {busy ? 'Saving...' : toSave.length ? `Save ${toSave.length} change${toSave.length === 1 ? '' : 's'}` : 'No changes to save'}
             </button>
-            <button type="button" className="link inline" onClick={() => { setPlan(null); setFileName(''); }}>
+            <button type="button" className="link inline" onClick={() => { setCsv(null); setFileName(''); }}>
               Cancel
             </button>
           </div>

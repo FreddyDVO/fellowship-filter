@@ -1,11 +1,11 @@
--- Fellowship Finder: admin CSV uploads.
+-- Fellowship Finder: admin page (CSV uploads, edit, remove and restore).
 -- Run once in the SQL editor of the shared "fellowship-filter" Supabase
 -- project, AFTER schema.sql. Safe to re-run.
 --
 -- Visitors stay read-only. Only accounts listed in fellowship_admins can
 -- read unpublished rows and insert or update rows (the CSV upload on
--- /fellowships/#admin). Nobody can delete through the API; hide a row with
--- published = false instead.
+-- /fellowships/#admin). Nobody can delete through the API: Remove on the admin
+-- page sets published = false.
 
 create table if not exists public.fellowship_admins (
   user_id    uuid primary key references auth.users (id) on delete cascade,

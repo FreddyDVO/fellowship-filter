@@ -30,18 +30,4 @@ insert into public.fellowship_opportunities (id, name, sponsor, summary, url, ti
   ('asa-presidential-fellows', 'ASA Presidential Fellows Program', 'African Studies Association', 'Brings scholars based at African institutions to the ASA Annual Meeting in the US, with a visit to the nominating university.', 'https://africanstudies.org/awards-prizes/asa-presidential-fellows-program/', 3, 'Visa fees, airfare, conference hotel, registration, ASA membership and per diem.', '{"institutionCountries":["DZ","AO","BJ","BW","BF","BI","CV","CM","CF","TD","KM","CG","CD","CI","DJ","EG","GQ","ER","SZ","ET","GA","GM","GH","GN","GW","KE","LS","LR","LY","MG","MW","ML","MR","MU","MA","MZ","NA","NE","NG","RW","ST","SN","SC","SL","SO","ZA","SS","SD","TZ","TG","TN","UG","ZM","ZW"],"institutionLabel":"a university or organization in Africa","topics":["africa"],"reasons":{"institutionCountry":"You must be based at a university or organization in Africa."},"notes":["An ASA member at a US university must nominate you.","Preference goes to emerging scholars."]}'::jsonb, '2027', null, '$5,000 package', false, null, '2026-12-16'::date, 'https://africanstudies.org/awards-prizes/asa-presidential-fellows-program/'),
   ('asa-grad-paper-prize', 'ASA Graduate Student Paper Prize', 'African Studies Association', 'Best graduate student paper from the previous ASA Annual Meeting. The winner is invited to submit to African Studies Review.', 'https://africanstudies.org/', 4, 'A small cash prize and a plaque. Mainly recognition.', '{"degreeTypes":["phd","professional","masters"],"topics":["africa"],"reasons":{"degreeType":"Graduate students only."},"notes":["Your paper must have been on the program of the previous year''s ASA Annual Meeting.","Up to two graduate student co-authors."]}'::jsonb, '2027', null, '$250', false, null, '2026-12-16'::date, 'https://africanstudies.org/?p=2018'),
   ('sfs-cavalcade-travel', 'SFS Cavalcade PhD Student Travel Grants', 'Society for Financial Studies', 'Travel grants for PhD students presenting a paper at SFS Cavalcade North America, a major finance conference.', 'https://sfs.org/cavalcade-phd-student-grants/', 3, 'Reimbursement of hotel and economy airfare to present.', '{"degreeTypes":["phd"],"topics":["finance"],"reasons":{"topic":"For finance research presented at the conference."},"notes":["Every author on the paper must be a PhD student.","Reimbursed after the conference, with receipts."]}'::jsonb, '2027', null, 'Up to $1,000 (North America) or $2,000 (overseas)', false, null, '2026-12-16'::date, 'https://sfs.org/cavalcade-phd-student-grants/')
-on conflict (id) do update set
-  name = excluded.name,
-  sponsor = excluded.sponsor,
-  summary = excluded.summary,
-  url = excluded.url,
-  tier = excluded.tier,
-  benefit = excluded.benefit,
-  rules = excluded.rules,
-  cycle = excluded.cycle,
-  deadline = excluded.deadline,
-  amount = excluded.amount,
-  verified = excluded.verified,
-  last_verified = excluded.last_verified,
-  checked_on = excluded.checked_on,
-  source_url = excluded.source_url;
+on conflict (id) do nothing;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import bundled from '../data/opportunities.json';
 import type { Opportunity } from './types';
 import doc from '../docs/CSV.md?raw';
-import { COLUMNS, parseCsv, planImport, rowsToCsv, toCsv, type AdminRow } from './csv';
+import { COLUMNS, parseCsv, planEdit, planImport, rowsToCsv, toCells, toCsv, type AdminRow } from './csv';
 
 const existing: AdminRow[] = (bundled as Opportunity[]).map((o) => ({ ...o, published: true }));
 
@@ -81,5 +81,29 @@ describe('planImport', () => {
 
   it('documents every column it accepts', () => {
     for (const c of COLUMNS) expect(doc).toContain('`' + c + '`');
+  });
+});
+
+describe('planEdit', () => {
+  const row = existing[0];
+
+  it('sees no change when nothing was edited', () => {
+    for (const o of existing) expect(planEdit(toCells(o), o)).toEqual({ errors: [], after: null });
+  });
+
+  it('applies an edit and keeps the rest, including a removed state', () => {
+    const removed = { ...row, published: false };
+    const { published: _, ...cells } = toCells(removed);
+    const { errors, after } = planEdit({ ...cells, name: 'New, "quoted" name', degree_types: '' }, removed);
+    expect(errors).toEqual([]);
+    expect(after!.name).toBe('New, "quoted" name');
+    expect(after!.rules.degreeTypes).toBeUndefined();
+    expect(after!.published).toBe(false);
+    expect(after!.rules.reasons).toEqual(row.rules.reasons);
+  });
+
+  it('reports bad values and never changes the id', () => {
+    expect(planEdit({ ...toCells(row), name: '', url: 'http://x.org' }, row).errors).toHaveLength(2);
+    expect(planEdit({ id: 'other', cycle: '2030' }, row).after!.id).toBe(row.id);
   });
 });

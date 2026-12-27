@@ -8,7 +8,8 @@ The easiest start is **Download the current list** on that page: it gives you ev
 
 - Each row is one opportunity, matched by `id`.
 - A new `id` adds an opportunity. An existing `id` updates it.
-- Opportunities not in your file are left alone. Nothing is ever deleted; to hide one, set `published` to `false`.
+- Opportunities not in your file are left alone. To take one off the site, press **Remove** next to it on the admin page (same as setting `published` to `false`). Removed entries stay in the database and can be restored.
+- Uploading an old file with `published` set to `true` puts a removed entry back. The preview lists it as a change to `published` first.
 - A column you leave out of the file keeps the stored value. A **blank cell** in a column you include **clears** that value.
 - Column names are not case sensitive, and spaces count as underscores (`Source URL` = `source_url`). Columns can be in any order. An unknown column name stops the upload, so typos can't slip through.
 
