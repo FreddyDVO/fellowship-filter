@@ -51,7 +51,8 @@ Several big names are missing on purpose. Programs that are paused or suspended 
 
 ## Stack
 
-- React + TypeScript + Vite, static, no tracking. Screening runs in the browser; nothing you enter is sent anywhere.
+- React + TypeScript + Vite, static. Screening runs in the browser; nothing you enter is sent anywhere.
+- Page visits are counted with Vercel Web Analytics: no cookies, and only the page path is sent, never your answers. The numbers are in the **Praxium** Vercel project (Analytics tab, page `/fellowships`), because that project serves the domain. See `src/analytics.ts`.
 - Supabase Postgres holds the list. Visitors read through the anon key; row level security allows `SELECT` on published rows and nothing else. Signed-in admins can insert, update, remove and restore on the admin page; nobody can delete through the API.
 - If Supabase is unreachable, the page uses the copy in `data/opportunities.json` bundled at build time.
 - Hosted on Vercel and served under Praxium's domain through a rewrite.
