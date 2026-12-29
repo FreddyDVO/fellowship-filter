@@ -2,6 +2,7 @@
 // not), and save CSV imports. The database decides who is an admin
 // (public.fellowship_admins); this file only carries the signed-in token.
 
+import { markStatsOptOut } from './analytics';
 import { fromRow, type Row } from './data';
 import type { AdminRow } from './csv';
 
@@ -50,6 +51,7 @@ export async function signIn(email: string, password: string): Promise<Session> 
     await signOut(session);
     throw new Error('This account is signed in but is not an admin of Fellowship Finder.');
   }
+  markStatsOptOut();
   return session;
 }
 
