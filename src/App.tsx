@@ -38,8 +38,8 @@ export default function App() {
       <header className="hero">
         <h1>Fellowship Finder</h1>
         <p className="lede">
-          Tell it who you are. It removes the fellowships you can't get, names the reason, and ranks the rest by what
-          they pay for.
+          Find PhD and doctoral fellowships you can apply for. Tell it who you are. It removes the ones you can't get,
+          names the reason, and ranks the rest by what they pay for.
         </p>
         <p className="small">
           Built for diaspora and Global South researchers, and for working professionals in part-time, applied or
